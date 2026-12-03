@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App · SoCleanSocial (test mode)</title>
+<meta name="description" content="SoCleanSocial preview app: print-file checks, D-Bot, check-ins, memberships and the marketplace review queue. Test mode.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<p class="banner" role="note">Preview in <strong>test mode</strong>. No real payments are taken. This preview is not live on socleansocial.com.</p>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="SoCleanSocial home"><img src="/assets/socleansocial-globe.webp" alt="" width="44" height="44"><span class="wordmark">SoClean<span class="lime">Social</span></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#works">What works</a>
+      <a href="/#plans">Memberships</a>
+      <a href="/kit">Maker Launch Kit</a>
+      <a href="/#services">Services</a>
+      <a href="/app" aria-current="page">Open the app</a>
+    </nav>
+    <details class="a11y" id="a11y">
+      <summary>Accessibility</summary>
+      <div class="a11y-panel">
+        <p class="small muted">Free for everyone, no account needed. Saved in this browser only.</p>
+        <fieldset>
+          <legend>Text size</legend>
+          <label><input type="radio" name="a11y-text" value="100" data-a11y="text"> Standard</label>
+          <label><input type="radio" name="a11y-text" value="115" data-a11y="text"> Larger</label>
+          <label><input type="radio" name="a11y-text" value="130" data-a11y="text"> Largest</label>
+        </fieldset>
+        <fieldset>
+          <legend>Display</legend>
+          <label><input type="checkbox" data-a11y="contrast"> High contrast</label>
+          <label><input type="checkbox" data-a11y="motion"> Reduce motion</label>
+          <label><input type="checkbox" data-a11y="spacing"> Extra letter and line spacing</label>
+        </fieldset>
+        <p class="small muted">D-Bot can read its replies aloud. Turn that on inside D-Bot; it asks for your consent first.</p>
+      </div>
+    </details>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+<div id="signin" class="panel mt">
+  <h1>Open the SoCleanSocial app</h1>
+  <p class="muted">Test sign-in for this preview only: no password, no email, nothing leaves this computer. Real accounts will use a dedicated SoCleanSocial sign-in once the owner approves it.</p>
+  <form id="signin-form" novalidate>
+    <div class="field"><label for="dn">Display name</label><input id="dn" type="text" minlength="2" maxlength="32" autocomplete="nickname" required></div>
+    <div class="field check"><input id="age" type="checkbox" required><label for="age">I am 13 or older</label></div>
+    <button class="btn primary" type="submit">Sign in (test mode)</button>
+    <p class="status" id="signin-status" role="status"></p>
+  </form>
+</div>
+
+<div id="app" class="app-grid hidden">
+  <nav class="app-nav" aria-label="App sections">
+    <a href="#check">Print-file check</a>
+    <a href="#dbot">D-Bot</a>
+    <a href="#feed">Check-ins</a>
+    <a href="#plans">Membership and purchases</a>
+    <a href="#services">Services</a>
+    <a href="#market">Marketplace</a>
+    <a href="#printforme">Print-for-me</a>
+  </nav>
+  <div>
+    <p class="status" id="me-line" role="status"></p>
+
+    <section id="check" class="panel" aria-labelledby="check-h">
+      <h2 id="check-h">Print-file check</h2>
+      <p class="muted">STL or 3MF, up to 15 MB. Checked in memory; the file is not stored. <span id="check-quota"></span></p>
+      <form id="check-form" novalidate>
+        <div class="field"><label for="file">Model file</label><input id="file" type="file" accept=".stl,.3mf,model/stl,model/3mf,application/octet-stream" required></div>
+        <div class="field"><label for="printer">Printer bed</label><select id="printer"></select></div>
+        <button class="btn primary" type="submit">Check file</button>
+        <p class="status" id="check-status" role="status"></p>
+      </form>
+      <div id="report" class="report hidden" aria-live="polite">
+        <p><span id="report-badge" class="badge"></span> <strong id="report-name"></strong></p>
+        <dl id="report-dl"></dl>
+        <ul id="report-warnings" class="ticks"></ul>
+        <p class="disclaimer small" id="report-disclaimer"></p>
+      </div>
+    </section>
+
+    <section id="dbot" class="panel" aria-labelledby="dbot-h">
+      <h2 id="dbot-h">D-Bot</h2>
+      <p class="muted">A scripted helper with prepared answers. Not an AI chat, not a person, and not medical, legal or financial advice. <span id="dbot-quota"></span></p>
+      <ol id="chat" class="chat-log" aria-live="polite" aria-label="Conversation with D-Bot"></ol>
+      <form id="dbot-form" novalidate>
+        <div class="field"><label for="dbot-text">Message</label><input id="dbot-text" type="text" maxlength="500" autocomplete="off" placeholder="Try: how do I prepare my STL for slicing?"></div>
+        <div class="row">
+          <button class="btn primary" type="submit">Send</button>
+          <button class="btn small" type="button" data-ask="Is my file watertight?">File check help</button>
+          <button class="btn small" type="button" data-ask="Which filament should I use?">Materials</button>
+          <button class="btn small" type="button" data-ask="Make the text bigger">Accessibility</button>
+        </div>
+      </form>
+      <div class="field check mt"><input id="readaloud" type="checkbox"><label for="readaloud">Read D-Bot replies aloud on this device. I agree that my choice is recorded with the time I made it.</label></div>
+      <p class="status small" id="dbot-status" role="status"></p>
+    </section>
+
+    <section id="feed" class="panel" aria-labelledby="feed-h">
+      <h2 id="feed-h">Check-ins</h2>
+      <form id="feed-form" novalidate>
+        <div class="field"><label for="post-body">Share progress or a finished build</label><textarea id="post-body" maxlength="500"></textarea></div>
+        <div class="field"><label for="post-kind">Type</label><select id="post-kind"><option value="checkin">Check-in</option><option value="showcase">Showcase</option></select></div>
+        <button class="btn primary" type="submit">Post</button>
+        <p class="status" id="feed-status" role="status"></p>
+      </form>
+      <ul id="posts" class="feed" aria-label="Check-ins feed"></ul>
+    </section>
+
+    <section id="plans" class="panel" aria-labelledby="plans-h">
+      <h2 id="plans-h">Membership and purchases</h2>
+      <p class="muted">Test mode: no card is asked for and nothing is charged. Use the test buttons to see what happens when a payment succeeds, fails or is refunded.</p>
+      <p id="sub-line"></p>
+      <div class="row" id="sub-actions"></div>
+      <form id="buy-form" class="mt" novalidate>
+        <div class="field"><label for="item">What would you like?</label><select id="item"></select></div>
+        <div class="field"><label for="promo">Promo or referral code (optional)</label><input id="promo" type="text" maxlength="40" autocomplete="off"></div>
+        <button class="btn primary" type="submit">Start test checkout</button>
+        <p class="status" id="buy-status" role="status"></p>
+      </form>
+      <div id="checkout" class="checkout-box hidden" aria-live="polite">
+        <p id="checkout-line"></p>
+        <div class="row">
+          <button class="btn primary" type="button" data-outcome="succeeded">Simulate payment success</button>
+          <button class="btn" type="button" data-outcome="failed">Simulate payment failure</button>
+          <button class="btn" type="button" data-outcome="canceled">Cancel checkout</button>
+        </div>
+      </div>
+      <h3 class="mt">Your purchases</h3>
+      <ul id="owned" class="list-plain"></ul>
+      <p class="small muted">Your referral code: <strong id="ref-code"></strong>. A friend who uses it gets 50% off their first period or the kit.</p>
+    </section>
+
+    <section id="services" class="panel" aria-labelledby="services-h">
+      <h2 id="services-h">Technical services</h2>
+      <p class="muted">After you buy a service, send the details here. Please do not include passwords, keys or payment details.</p>
+      <form id="service-form" novalidate>
+        <div class="field"><label for="service">Service</label><select id="service"></select></div>
+        <div class="field"><label for="service-details">What do you need? (20 to 2000 characters)</label><textarea id="service-details" maxlength="2000"></textarea></div>
+        <button class="btn primary" type="submit">Send details</button>
+        <p class="status" id="service-status" role="status"></p>
+      </form>
+      <ul id="requests" class="list-plain"></ul>
+    </section>
+
+    <section id="market" class="panel" aria-labelledby="market-h">
+      <h2 id="market-h">Creator marketplace (review only)</h2>
+      <p class="muted" id="market-policy"></p>
+      <form id="listing-form" novalidate>
+        <div class="field"><label for="l-title">Title</label><input id="l-title" type="text" maxlength="80"></div>
+        <div class="field"><label for="l-desc">Description</label><textarea id="l-desc" maxlength="1000"></textarea></div>
+        <div class="field"><label for="l-cat">Category</label><select id="l-cat"></select></div>
+        <div class="field"><label for="l-lic">Licence</label><select id="l-lic"></select></div>
+        <div class="field"><label for="l-attr">Attribution (needed for CC BY and CC BY-SA)</label><input id="l-attr" type="text" maxlength="200"></div>
+        <div class="field"><label for="l-price">Price in US dollars</label><input id="l-price" type="number" min="1" max="500" step="0.01" inputmode="decimal"></div>
+        <div class="field check"><input id="l-rights" type="checkbox"><label for="l-rights">I own this design or have the right to sell it under the licence above</label></div>
+        <button class="btn primary" type="submit">Submit for review</button>
+        <p class="status" id="listing-status" role="status"></p>
+      </form>
+      <h3>Your listings</h3>
+      <ul id="my-listings" class="list-plain"></ul>
+      <h3>Approved listings</h3>
+      <ul id="public-listings" class="list-plain"></ul>
+    </section>
+
+    <section id="printforme" class="panel" aria-labelledby="pfm-h">
+      <h2 id="pfm-h">Print-for-me (not for sale yet)</h2>
+      <p class="muted">We only offer printed parts once enough real people ask. Registering interest is free and does not order anything.</p>
+      <form id="pfm-form" novalidate>
+        <div class="field"><label for="pfm-material">Material you would want</label><select id="pfm-material"><option value="not_sure">Not sure</option><option value="pla">PLA</option><option value="petg">PETG</option><option value="tpu">TPU (flexible)</option></select></div>
+        <div class="field"><label for="pfm-notes">What would you print? (optional)</label><input id="pfm-notes" type="text" maxlength="300"></div>
+        <button class="btn" type="submit">Register interest</button>
+        <p class="status" id="pfm-status" role="status"></p>
+      </form>
+    </section>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 SoCleanSocial. A separate BLACKWELL business with its own accounts, data, billing and policies.</p>
+    <p>Print-file checks look at geometry only. They do not prove a model will print, is strong enough, or is safe for medical, assistive or safety-critical use. D-Bot is a scripted helper, not a person and not medical, legal or financial advice. In a crisis in the US, call or text 988, or call 911 in an emergency.</p>
+  </div>
+</footer>
+<script type="module" src="/a11y.js"></script>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

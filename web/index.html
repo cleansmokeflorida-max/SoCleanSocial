@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SoCleanSocial: make it, check it, share it</title>
+<meta name="description" content="Maker and creator community with free 3D-print file checks, the D-Bot helper and accessibility built in. Preview in test mode.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<p class="banner" role="note">Preview in <strong>test mode</strong>. No real payments are taken. This preview is not live on socleansocial.com.</p>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="SoCleanSocial home"><img src="/assets/socleansocial-globe.webp" alt="" width="44" height="44"><span class="wordmark">SoClean<span class="lime">Social</span></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#works" aria-current="page">What works</a>
+      <a href="/#plans">Memberships</a>
+      <a href="/kit">Maker Launch Kit</a>
+      <a href="/#services">Services</a>
+      <a href="/app">Open the app</a>
+    </nav>
+    <details class="a11y" id="a11y">
+      <summary>Accessibility</summary>
+      <div class="a11y-panel">
+        <p class="small muted">Free for everyone, no account needed. Saved in this browser only.</p>
+        <fieldset>
+          <legend>Text size</legend>
+          <label><input type="radio" name="a11y-text" value="100" data-a11y="text"> Standard</label>
+          <label><input type="radio" name="a11y-text" value="115" data-a11y="text"> Larger</label>
+          <label><input type="radio" name="a11y-text" value="130" data-a11y="text"> Largest</label>
+        </fieldset>
+        <fieldset>
+          <legend>Display</legend>
+          <label><input type="checkbox" data-a11y="contrast"> High contrast</label>
+          <label><input type="checkbox" data-a11y="motion"> Reduce motion</label>
+          <label><input type="checkbox" data-a11y="spacing"> Extra letter and line spacing</label>
+        </fieldset>
+        <p class="small muted">D-Bot can read its replies aloud. Turn that on inside D-Bot; it asks for your consent first.</p>
+      </div>
+    </details>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+<div class="hero">
+  <div>
+    <p class="eyebrow">SO SOCIAL · A universe built for everyone</p>
+    <h1>Make it. Check it. <span class="lime">Share it.</span></h1>
+    <p class="lede">SoCleanSocial is a maker and creator community with free 3D-print file checks, the D-Bot helper and accessibility settings built in. The free tier stays free.</p>
+    <div class="row">
+      <a class="btn primary" href="/app#check">Check a print file free</a>
+      <a class="btn" href="#plans">See memberships</a>
+    </div>
+  </div>
+  <div class="hero-art"><img src="/assets/socleansocial-logo.webp" alt="SoCleanSocial logo: a gold globe with a neon blue orbit and a lime satellite. A universe built for everyone." width="640" height="640"></div>
+</div>
+
+<section id="works" aria-labelledby="works-h">
+  <h2 id="works-h">What works in this preview today</h2>
+  <div class="cards">
+    <article class="card"><span class="pill lime">Free</span><h3>Print-file check</h3><p class="muted">Upload an STL or 3MF. Get triangle count, size in mm, watertight and manifold checks, volume, and whether it fits common printer beds. Files are checked in memory and not stored.</p><p class="small">Geometry only. Not a guarantee that it prints.</p></article>
+    <article class="card"><span class="pill lime">Free</span><h3>D-Bot helper</h3><p class="muted">A scripted, text-first helper for print prep, materials, memberships and accessibility. Read-aloud is optional and only after you agree.</p><p class="small">Scripted answers. Not an AI chat and not a person.</p></article>
+    <article class="card"><span class="pill lime">Free</span><h3>Check-ins feed</h3><p class="muted">Post progress and finished builds, cheer others on, and report or block anyone. Safety tools are never behind a paywall.</p></article>
+    <article class="card"><span class="pill lime">Free</span><h3>Accessibility settings</h3><p class="muted">Larger text, high contrast, reduced motion and extra spacing on every page. Open the Accessibility menu at the top.</p></article>
+  </div>
+</section>
+
+<section id="plans" aria-labelledby="plans-h">
+  <div class="row between">
+    <h2 id="plans-h">Memberships</h2>
+    <div class="toggle" role="group" aria-label="Billing period">
+      <button type="button" data-interval="weekly" aria-pressed="false">Weekly</button>
+      <button type="button" data-interval="monthly" aria-pressed="true">Monthly</button>
+    </div>
+  </div>
+  <p class="muted">Cancel anytime; you keep access until the end of the period you paid for. Prices are planned and shown in test mode.</p>
+  <div class="cards">
+    <article class="card">
+      <h3>Free</h3>
+      <p class="price">$0</p>
+      <ul class="ticks"><li>3 print-file checks a day</li><li>30 D-Bot messages a day</li><li>Check-ins feed, block and report</li><li>Every accessibility setting</li></ul>
+      <a class="btn" href="/app">Start free</a>
+    </article>
+    <article class="card featured" data-tier="maker_plus">
+      <span class="pill lime">For makers</span>
+      <h3>Maker Plus</h3>
+      <p class="price"><span data-price data-weekly="499" data-monthly="1699">$16.99</span> <small data-per>/ month</small></p>
+      <p class="small muted" data-savings>Monthly saves 21% compared with paying weekly.</p>
+      <ul class="ticks"><li>25 print-file checks a day</li><li>150 D-Bot messages a day</li><li>Design resource library and maker checklists</li><li>Saved project collections</li></ul>
+      <a class="btn primary" href="/app?plan=maker_plus#plans" data-plan-link>Choose Maker Plus</a>
+    </article>
+    <article class="card" data-tier="creator_pro">
+      <span class="pill gold">For creators</span>
+      <h3>Creator Pro</h3>
+      <p class="price"><span data-price data-weekly="999" data-monthly="3499">$34.99</span> <small data-per>/ month</small></p>
+      <p class="small muted" data-savings>Monthly saves 19% compared with paying weekly.</p>
+      <ul class="ticks"><li>Everything in Maker Plus</li><li>50 print-file checks and 300 D-Bot messages a day</li><li>Creator portfolio and marketplace listing tools</li><li>Priority review queue</li></ul>
+      <a class="btn" href="/app?plan=creator_pro#plans" data-plan-link>Choose Creator Pro</a>
+    </article>
+  </div>
+</section>
+
+<section id="kit" aria-labelledby="kit-h">
+  <div class="cards">
+    <article class="card note">
+      <span class="pill gold">Digital download · one-time</span>
+      <h2 id="kit-h">Maker Launch Kit, $15</h2>
+      <p class="muted">A print-prep checklist, a project planner (spreadsheet and printable page) and a guide to free, properly licensed design tools. For hobby and small-business makers.</p>
+      <div class="row"><a class="btn primary" href="/kit">See what's inside</a><span class="small muted">Code FOUNDINGMAKER takes 20% off for the first 50 buyers (test mode).</span></div>
+    </article>
+  </div>
+</section>
+
+<section id="services" aria-labelledby="services-h">
+  <h2 id="services-h">Technical services</h2>
+  <p class="muted">Done by a person, with a stated turnaround. Advice and setup only: no guaranteed print outcomes, certifications or legal opinions.</p>
+  <div class="cards">
+    <article class="card"><h3>Print-readiness review</h3><p class="price">$25</p><p class="muted">A person reviews one STL or 3MF file: geometry report, orientation, supports and material notes. About 3 days.</p></article>
+    <article class="card"><h3>Accessibility quick audit</h3><p class="price">$149</p><p class="muted">WCAG 2.1 AA spot check of up to 5 pages of your site or store, with a prioritized fix list. About 7 days.</p></article>
+    <article class="card"><h3>Creator store setup session</h3><p class="price">$99</p><p class="muted">60 minutes to set up your own storefront account. You keep the account, the data and the revenue. About 5 days to schedule.</p></article>
+  </div>
+  <p><a class="btn" href="/app#services">Request a service in the app</a></p>
+</section>
+
+<section id="marketplace" aria-labelledby="market-h">
+  <h2 id="market-h">Creator marketplace: in review, not open for sales</h2>
+  <p class="muted">Creator Pro members can submit designs for review. Every listing needs a seller rights statement and a licence that allows sale. Health, safety or medical claims need a qualified reviewer. Buying stays switched off until seller terms, fulfillment and refund rules are approved.</p>
+  <p class="muted">Print-for-me is not for sale yet. If you would use it, <a href="/app#printforme">register interest</a> so we can measure real demand first.</p>
+</section>
+
+<section id="family" aria-labelledby="family-h">
+  <h2 id="family-h">Related BLACKWELL businesses</h2>
+  <p class="muted">SoCleanSocial is independent. These are separate businesses with their own accounts and policies. Links are labeled and tracked with clear UTM tags. Nothing is redirected and no data is shared.</p>
+  <div class="cards">
+    <article class="card"><h3>SmokeSesh</h3><p class="muted">Social rooms and creator sessions in black and gold.</p><p class="small muted">socleansocial → smokesesh · separate business · link pending an owner-verified URL</p></article>
+    <article class="card"><h3>MEGOSHOWDJ</h3><p class="muted">Find events and tickets near you. Hosting a maker meetup? List it there.</p><p class="small muted">socleansocial → megoshowdj · separate business · link pending an owner-verified URL</p></article>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 SoCleanSocial. A separate BLACKWELL business with its own accounts, data, billing and policies.</p>
+    <p>Print-file checks look at geometry only. They do not prove a model will print, is strong enough, or is safe for medical, assistive or safety-critical use. D-Bot is a scripted helper, not a person and not medical, legal or financial advice. In a crisis in the US, call or text 988, or call 911 in an emergency.</p>
+  </div>
+</footer>
+<script type="module" src="/a11y.js"></script>
+<script type="module" src="/landing.js"></script>
+</body>
+</html>

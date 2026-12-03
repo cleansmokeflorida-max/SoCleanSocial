@@ -1,0 +1,15 @@
+{
+  "name": "socleansocial",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SoCleanSocial commercial pilot: print-file checks, D-Bot, check-ins, weekly/monthly memberships, Maker Launch Kit, services and a review-only marketplace. Test mode, local only.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js",
+    "test:rls": "node --test test/rls.test.js",
+    "check:browser": "node scripts/browser-check.mjs"
+  },
+  "license": "UNLICENSED"
+}
