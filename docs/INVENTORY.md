@@ -35,7 +35,7 @@ None of these are in the package or the connected tools. They are needed to reco
 | SCSUnifiedProjectPackage.js | Unified web package | **missing** |
 | EKOMS_Media_Studio_Starter.zip | Media studio starter | **missing** |
 | Library README.md (Oct 29, 2026) | iOS project documentation | **missing** |
-| Original gold-globe logo artwork | Brand | **missing**. `brand/` contains a **new** vector rendition, labeled as new. |
+| Original gold-globe logo artwork | Brand | **missing**. Ask the owner for the original files. Claude's vector rendition was rejected by the owner (**WRONG / ERROR / BAD**) and deleted on 2026-12-03; the site ships no images until the owner approves hyper-real photos. |
 
 Upload these files to the chat (or a connected Drive or GitHub repo) to import them under `recovered/`. Then `ios/` can be built in Xcode on the owner's Mac. Xcode is not available in this Linux container.
 
