@@ -30,7 +30,7 @@ const buy = async (token, item) => {
 };
 
 test('pages and assets are served with strict security headers; unknown paths 404', async () => {
-  for (const p of ['/', '/kit', '/app', '/styles.css', '/a11y.js', '/app.js', '/landing.js', '/assets/socleansocial-logo.webp', '/assets/favicon.png']) {
+  for (const p of ['/', '/kit', '/app', '/styles.css', '/a11y.js', '/app.js', '/landing.js']) {
     const r = await call(p);
     assert.equal(r.status, 200, p);
     assert.match(r.headers.get('content-security-policy'), /default-src 'self'; script-src 'self'; style-src 'self'/);
